@@ -29,9 +29,6 @@ export default function App() {
       <Text style={styles.title}>Pay Calculator</Text>
       <Text>Enter your hours, rate and tax rate</Text>
 
-      {errors.hours && (
-        <Text style={{ color: "red", marginTop: 12 }}>{errors.hours}</Text>
-      )}
       <View style={styles.row}>
         <Text style={styles.label}>Hours Worked</Text>
         <TextInput
@@ -43,10 +40,10 @@ export default function App() {
           placeholderTextColor="#999"
         />
       </View>
-
-      {errors.hourlyRate && (
-        <Text style={{ color: "red", marginTop: 12 }}>{errors.hourlyRate}</Text>
+      {errors.hours && (
+        <Text style={{ color: "red", marginTop: 12 }}>{errors.hours}</Text>
       )}
+
       <View style={styles.row}>
         <Text style={styles.label}>Hourly Rate</Text>
         <TextInput
@@ -58,10 +55,10 @@ export default function App() {
           onChangeText={setHourlyRate}
         />
       </View>
-
-      {errors.taxRate && (
-        <Text style={{ color: "red", marginTop: 12 }}>{errors.taxRate}</Text>
+      {errors.hourlyRate && (
+        <Text style={{ color: "red", marginTop: 12 }}>{errors.hourlyRate}</Text>
       )}
+
       <View style={styles.row}>
         <Text style={styles.label}>Tax rate (%)</Text>
         <TextInput
@@ -73,6 +70,9 @@ export default function App() {
           onChangeText={setTaxRate}
         />
       </View>
+      {errors.taxRate && (
+        <Text style={{ color: "red", marginTop: 12 }}>{errors.taxRate}</Text>
+      )}
 
       <Pressable onPress={handleCalculate} style={styles.button}>
         <Text style={styles.buttonText}>Calculate Pay</Text>
