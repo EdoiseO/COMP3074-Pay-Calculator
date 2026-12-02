@@ -14,7 +14,12 @@ export function validateInputs(hoursInput, hourlyRateInput, taxRateInput) {
   };
 
   //Calidation check process
-  if (hoursInput === "" || isNaN(hours) || hours < 0) {
+  if (
+    hoursInput === "" ||
+    isNaN(hours) ||
+    hours < 0 ||
+    !regex.test(hoursInput)
+  ) {
     errors.hours = "Hours worked must be a number, 0 or more.";
   }
 
