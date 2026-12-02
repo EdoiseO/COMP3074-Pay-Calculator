@@ -18,7 +18,7 @@ export function validateInputs(hoursInput, hourlyRateInput, taxRateInput) {
     hoursInput === "" ||
     isNaN(hours) ||
     hours < 0 ||
-    !regex.test(hoursInput)
+    !regex.test(hoursInput) //I want true for invalid inputs so ! is used to say yes this is an invalid input
   ) {
     errors.hours = "Hours worked must be a number, 0 or more.";
   }
@@ -38,7 +38,7 @@ export function validateInputs(hoursInput, hourlyRateInput, taxRateInput) {
     isNaN(taxRate) ||
     taxRate < 0 ||
     taxRate > 100 ||
-    !regex.test(taxRateInput)
+    !regex.test(taxRateInput) //I want true for invalid inputs so ! is used to say yes this is an invalid input
   ) {
     errors.taxRate =
       "Tax rate must be between 0 and 100, with up to 2 decimal places.";
