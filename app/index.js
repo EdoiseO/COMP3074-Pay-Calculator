@@ -1,6 +1,5 @@
 import { StatusBar } from "expo-status-bar";
 import { useState } from "react";
-import { router } from "expo-router";
 import { calculatePay } from "../calculatePay";
 import { validateInputs } from "../validateInputs";
 import { Pressable, StyleSheet, Text, TextInput, View } from "react-native";
@@ -76,9 +75,6 @@ export default function App() {
       )}
       <Pressable onPress={handleCalculate} style={styles.button}>
         <Text style={styles.buttonText}>Calculate Pay</Text>
-      </Pressable>
-      <Pressable onPress={() => router.push("/about")}>
-        <Text>About</Text>
       </Pressable>
 
       {result && (
