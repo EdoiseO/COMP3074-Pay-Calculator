@@ -1,4 +1,5 @@
 import { StatusBar } from "expo-status-bar";
+import { router } from "expo-router";
 import { useState } from "react";
 import { calculatePay } from "../calculatePay";
 import { validateInputs } from "../validateInputs";
@@ -73,9 +74,19 @@ export default function App() {
       {errors.taxRate && (
         <Text style={{ color: "red", marginTop: 12 }}>{errors.taxRate}</Text>
       )}
-      <Pressable onPress={handleCalculate} style={styles.button}>
-        <Text style={styles.buttonText}>Calculate Pay</Text>
-      </Pressable>
+
+      <View style={styles.buttons}>
+        <Pressable onPress={handleCalculate} style={styles.button}>
+          <Text style={styles.buttonText}>Calculate Pay</Text>
+        </Pressable>
+
+        <Pressable
+          onPress={() => router.navigate("/about")}
+          style={styles.button}
+        >
+          <Text style={styles.buttonText}>About</Text>
+        </Pressable>
+      </View>
 
       {result && (
         <View>
@@ -118,14 +129,26 @@ const styles = StyleSheet.create({
   label: {
     width: 110,
   },
+  buttons: {
+    flexDirection: "column",
+    maxWidth: 300,
+    width: "100%",
+    alignSelf: "center",
+    gap: 8,
+    marginVertical: 20,
+  },
   button: {
-    margin: 20,
+    flex: 1,
+    minHeight: 44,
+    alignItems: "center",
+    justifyContent: "center",
+    backgroundColor: "#222",
+    borderRadius: 5,
+    padding: 8,
   },
   buttonText: {
-    color: "#000000",
+    color: "#fff",
     fontWeight: "bold",
-    borderWidth: 1,
-    borderRadius: 5,
-    padding: 3,
+    textAlign: "center",
   },
 });
